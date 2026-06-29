@@ -1,0 +1,119 @@
+# SourdoughSovereign .gitignore
+# started this at 11pm and now it's 2am and Kenji keeps pushing the .env file WHY
+
+# python nonsense
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# KENJI STOP COMMITTING THIS
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.yaml
+secrets.yml
+config/secrets.rb
+# todo: add a pre-commit hook so this never happens again — JIRA-4481
+
+# the php files. the shame. do not speak of them.
+# Fatima asked why we have php files. I don't want to talk about it.
+*.php
+legacy_starter_portal/
+old_api_v1_dont_delete/
+# ^ да, не удалять, но и не коммитить тоже
+
+# node / js garbage (yes we have js, don't ask)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.next/
+.nuxt/
+dist/
+
+# editors (if you use vim you know what you did)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.orig
+
+# logs — fermenting worse than the starter
+logs/
+*.log
+*.log.*
+fermentation_audit_*.csv
+# ^ これは本当に大事、絶対に入れるな
+
+# test artifacts / coverage shame
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# docker leftovers
+.docker/
+docker-compose.override.yml
+
+# terraform state — contains prod creds from March, still not rotated, CR-2291
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+# пока не трогай это
+
+# database dumps / backups
+*.sql
+*.sqlite
+*.sqlite3
+db_backup_*/
+dumps/
+
+# certs, keys, anything that would make a security auditor cry
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+ssl/
+
+# local dev overrides nobody should see
+local_settings.py
+local_config.json
+.local/
+
+# OS junk
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# misc — why are these even here
+*.bak
+*.tmp
+*.temp
+scratch/
+wip/
+todd_experiments/
+# ^ todd please stop pushing entire jupyter notebooks with weights in them
